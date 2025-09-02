@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cyberpunk ToDo List</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <style>
+    /* Fondo estilo cyberpunk */
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(circle at top, #0d0d0d, #050505);
+      background-attachment: fixed;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+    }
+
+    /* Caja principal */
+    #app {
+      background: rgba(15, 15, 25, 0.95);
+      width: 450px;
+      padding: 25px;
+      border-radius: 16px;
+      border: 2px solid #ff00ff;
+      box-shadow: 0 0 25px #ff00ff88, 0 0 60px #00ffff33;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      background: linear-gradient(90deg, #ff00ff, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      text-shadow: 0 0 10px #ff00ff88;
+    }
+
+    /* Área de entrada */
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #00ffff;
+      border-radius: 6px;
+      background: #0d0d0d;
+      color: #00ffff;
+      font-size: 14px;
+      outline: none;
+      box-shadow: inset 0 0 10px #00ffff55;
+    }
+    input:focus {
+      border-color: #ff00ff;
+      box-shadow: inset 0 0 15px #ff00ff88;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ff00ff, #00ffff);
+      color: #0d0d0d;
+      box-shadow: 0 0 10px #ff00ff88, 0 0 20px #00ffff88;
+      transition: 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ff00ffcc, 0 0 30px #00ffffcc;
+    }
+
+    /* Lista */
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 25px;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: rgba(10, 10, 20, 0.9);
+      box-shadow: inset 0 0 10px #ff00ff44, 0 0 15px #00ffff33;
+      transition: 0.2s;
+    }
+    li:hover {
+      transform: translateX(5px);
+      border-color: #ff00ff;
+      box-shadow: 0 0 15px #ff00ff77, 0 0 30px #00ffff55;
+    }
+
+    li.completed span {
+      text-decoration: line-through;
+      color: #ff00ff;
+      opacity: 0.7;
+      text-shadow: 0 0 10px #ff00ff88;
+    }
+
+    span {
+      cursor: pointer;
+    }
+
+    .delete-btn {
+      background: linear-gradient(135deg, #ff0044, #ff00ff);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white;
+      font-size: 12px;
+      box-shadow: 0 0 8px #ff0044aa;
+      transition: 0.2s;
+    }
+    .delete-btn:hover {
+      background: linear-gradient(135deg, #ff00ff, #ff0044);
+      box-shadow: 0 0 15px #ff0044ff, 0 0 25px #ff00ffff;
+    }
+  </style>
+
+  <!-- Fuente futurista -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <h1>⚡ Cyberpunk ToDo List</h1>
+
+    <div class="input-area">
+      <input v-model="newTask" @keyup.enter="addTask" placeholder="Escribe tu misión...">
+      <button @click="addTask">Agregar</button>
+    </div>
+
+    <ul>
+      <li v-for="(task, index) in tasks" :key="index" :class="{ completed: task.completed }">
+        <span @click="toggleTask(index)">{{ task.text }}</span>
+        <button class="delete-btn" @click="deleteTask(index)">X</button>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          newTask: "",
+          tasks: []
+        };
+      },
+      methods: {
+        addTask() {
+          if (this.newTask.trim() !== "") {
+            this.tasks.push({ text: this.newTask, completed: false });
+            this.newTask = "";
+          }
+        },
+        toggleTask(index) {
+          this.tasks[index].completed = !this.tasks[index].completed;
+        },
+        deleteTask(index) {
+          this.tasks.splice(index, 1);
+        }
+      }
+    }).mount("#app");
+  </script>
+</body>
+</html>
